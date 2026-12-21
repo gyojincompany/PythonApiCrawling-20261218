@@ -17,7 +17,9 @@ tag_tbody_tr = tag_tbody.find_all("tr") # -> 리스트로 반환
 # print(tag_tbody_tr) # [<tr>대리점1개</tr>,<tr>대리점2개</tr>...,<tr></tr>]->총 10개
 
 print("--------------------------------")
-print(len(tag_tbody_tr[0]))
+print(len(tag_tbody_tr[0].find_all("td")))
+# 정상적인 페이지->6개
+# 등록 정보가 없는 페이지->1
 
 # for tr in tag_tbody_tr:
 #     # if(len(tr) <= 3): # 등록된 지점이 없는 페이지를 만났을 때 for문 빠져나가기

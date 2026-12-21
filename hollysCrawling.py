@@ -19,7 +19,8 @@ for page in range(44,47): # page 1~45 페이지
     print(tag_tbody_tr) # [<tr></tr>,<tr></tr>...,<tr></tr>]->총 10개
 
     for tr in tag_tbody_tr:
-        if(len(tr) <= 3): # 등록된 지점이 없는 페이지를 만났을 때 for문 빠져나가기
+        if(len(tr.find_all("td"))<=1):
+            # 등록된 지점이 없는 페이지를 만났을 때 for문 빠져나가기
             break
         tr_td_list = tr.find_all("td") # td의 리스트로 반환
         store_name = tr_td_list[1].string.strip() # 대리점 이름
